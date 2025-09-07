@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Quiz App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css"/>
+</head>
+<body>
+  <header class="nav">
+    <div class="brand">⚡ Quizzer</div>
+    <div id="userBox" class="user-box">
+      <button id="loginBtn" class="btn">Login</button>
+      <button id="registerBtn" class="btn ghost">Register</button>
+      <button id="logoutBtn" class="btn danger hidden">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="authSection" class="card">
+      <h2>Welcome</h2>
+      <p class="muted">Sign in or create an account to start playing, create quizzes, and track your score.</p>
+      <div class="tabs">
+        <button class="tab active" data-tab="loginTab">Login</button>
+        <button class="tab" data-tab="registerTab">Register</button>
+      </div>
+
+      <div id="loginTab" class="tab-panel active">
+        <div class="grid">
+          <input id="loginEmail" type="email" placeholder="Email"/>
+          <input id="loginPassword" type="password" placeholder="Password"/>
+          <button id="doLogin" class="btn primary">Login</button>
+        </div>
+      </div>
+
+      <div id="registerTab" class="tab-panel">
+        <div class="grid">
+          <input id="regName" type="text" placeholder="Name"/>
+          <input id="regEmail" type="email" placeholder="Email"/>
+          <input id="regPassword" type="password" placeholder="Password"/>
+          <button id="doRegister" class="btn primary">Create account</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="dashboard" class="card hidden">
+      <h2>Quizzes</h2>
+      <div class="grid two">
+        <div class="card subtle">
+          <h3>Create Quiz</h3>
+          <input id="quizTitle" type="text" placeholder="Quiz title"/>
+          <input id="quizDesc" type="text" placeholder="Description (optional)"/>
+          <button id="createQuiz" class="btn primary">Create</button>
+          <div class="muted tiny">You can add questions after creating.</div>
+        </div>
+        <div class="card subtle">
+          <h3>Add Question</h3>
+          <select id="questionQuizId"></select>
+          <textarea id="questionText" rows="3" placeholder="Question text"></textarea>
+          <div class="grid two compact">
+            <input id="optA" placeholder="Option A"/>
+            <input id="optB" placeholder="Option B"/>
+            <input id="optC" placeholder="Option C"/>
+            <input id="optD" placeholder="Option D"/>
+          </div>
+          <select id="correctOption">
+            <option value="A">Correct: A</option>
+            <option value="B">Correct: B</option>
+            <option value="C">Correct: C</option>
+            <option value="D">Correct: D</option>
+          </select>
+          <button id="addQuestion" class="btn">Add Question</button>
+        </div>
+      </div>
+
+      <h3 class="mt">Available Quizzes</h3>
+      <div id="quizList" class="quiz-list"></div>
+
+      <h3 class="mt">My Scores</h3>
+      <div id="scoresList" class="scores-list"></div>
+    </section>
+
+    <section id="playground" class="card hidden">
+      <h2 id="playQuizTitle">Play</h2>
+      <div id="qBox" class="qbox"></div>
+      <div class="actions">
+        <button id="newQuestion" class="btn">New Question</button>
+        <button id="backToDash" class="btn ghost">Back</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span class="muted tiny">Built with ❤️ — Node, Express, PostgreSQL</span>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
